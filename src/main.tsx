@@ -5,8 +5,17 @@ import './index.css';
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
+    navigator.serviceWorker.addEventListener(
+      'controllerchange',
+      () => window.location.reload(),
+      { once: true }
+    );
+
     navigator.serviceWorker
-      .register(`${import.meta.env.BASE_URL}sw.js`)
+      .register(`${import.meta.env.BASE_URL}sw.js`, {
+        updateViaCache: 'none',
+      })
+      .then((registration) => registration.update())
       .catch((err) => {
         console.error('Service worker registration failed:', err);
       });
