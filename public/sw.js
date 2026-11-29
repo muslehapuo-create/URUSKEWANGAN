@@ -1,5 +1,5 @@
 const BASE = new URL('./', self.location).pathname;
-const CACHE = 'myexpense-shell-v3';
+const CACHE = 'myexpense-shell-v4';
 const ASSETS = [
   BASE,
   `${BASE}manifest.webmanifest`,
