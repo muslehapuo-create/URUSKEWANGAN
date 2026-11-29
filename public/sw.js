@@ -1,11 +1,12 @@
-const CACHE = 'myexpense-shell-v2';
+const BASE = new URL('./', self.location).pathname;
+const CACHE = 'myexpense-shell-v3';
 const ASSETS = [
-  '/',
-  '/manifest.webmanifest',
-  '/icon.svg',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
-  '/apple-touch-icon.png',
+  BASE,
+  `${BASE}manifest.webmanifest`,
+  `${BASE}icon.svg`,
+  `${BASE}icons/icon-192.png`,
+  `${BASE}icons/icon-512.png`,
+  `${BASE}apple-touch-icon.png`,
 ];
 
 self.addEventListener('install', (event) => {
@@ -20,7 +21,7 @@ self.addEventListener('activate', (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
+        Promise.all(keys.filter((key) => key.startsWith('myexpense-shell-') && key !== CACHE).map((key) => caches.delete(key)))
       )
       .then(() => self.clients.claim())
   );
@@ -38,10 +39,10 @@ self.addEventListener('fetch', (event) => {
       fetch(request)
         .then((response) => {
           const clone = response.clone();
-          caches.open(CACHE).then((cache) => cache.put('/', clone));
+          caches.open(CACHE).then((cache) => cache.put(BASE, clone));
           return response;
         })
-        .catch(() => caches.match('/'))
+        .catch(() => caches.match(BASE))
     );
     return;
   }
