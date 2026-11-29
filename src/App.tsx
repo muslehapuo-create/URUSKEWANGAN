@@ -138,8 +138,12 @@ export default function App() {
       (err) => {
         console.error('Firestore sync error:', err);
         setDataLoading(false);
+        const errorCode = (err as Error & { code?: string }).code;
+        const errorDetail = errorCode
+          ? `Kod: ${errorCode}`
+          : err.message;
         setSyncError(
-          'Ralat penyegerakan Cloud Firestore. Semak sambungan atau peraturan Firestore.'
+          `Ralat penyegerakan Cloud Firestore (${errorDetail}). Semak peraturan Firestore dan sambungan internet.`
         );
       }
     );
