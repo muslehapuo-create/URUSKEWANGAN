@@ -65,6 +65,17 @@ export const ChartsSection: React.FC<ChartsSectionProps> = ({
 
       const mainName = r.category || 'Lain-lain';
       const subName = (r.subcategory || '').trim();
+      // Older/current records may have the specific expense detail in the
+      // transaction description instead of the optional subcategory field.
+      const transactionDetail = [
+        r.note,
+        r.purpose,
+        r.extraNote,
+        r.otherInfo,
+      ].find((value) => typeof value === 'string' && value.trim());
+      const detailName = transactionDetail
+        ? `Butiran: ${transactionDetail.trim()}`
+        : '';
 
       // Populate mainMap
       const mainEntry = mainMap.get(mainName) || {
@@ -75,7 +86,8 @@ export const ChartsSection: React.FC<ChartsSectionProps> = ({
       mainEntry.total += amt;
       mainEntry.count += 1;
 
-      const subKeyForMain = subName || 'Umum / Tiada Subkategori';
+      const subKeyForMain =
+        subName || detailName || 'Umum / Tiada Subkategori';
       const subEntry = mainEntry.subs.get(subKeyForMain) || {
         total: 0,
         count: 0,
@@ -473,7 +485,7 @@ export const ChartsSection: React.FC<ChartsSectionProps> = ({
                   : 'text-[#5b6b63] hover:text-[#182420]'
               }`}
             >
-              Subkategori
+              Subkategori / Butiran
             </button>
           </div>
 
