@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173b35">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MyExpense">
+<title>MyExpense — Rekod Kewangan</title>
+<style>
+:root{--green:#173b35;--green2:#24594e;--mint:#e8f2ed;--bg:#f4f7f5;--ink:#1d2925;--muted:#718078;--line:#e3eae6;--red:#b94b4b;--amber:#a66b19}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#173b35,#286354);color:white;padding:22px max(18px,calc((100vw - 1120px)/2));}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800;font-size:20px;letter-spacing:.3px}.sub{font-size:12px;opacity:.78;margin-top:4px}
+main{max-width:1120px;margin:22px auto;padding:0 18px 50px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:16px}
+.tabs{display:flex;background:white;border:1px solid var(--line);padding:4px;border-radius:12px;gap:3px}.tabs button{border:0;background:transparent;padding:9px 15px;border-radius:9px;color:var(--muted);font-weight:650;cursor:pointer}.tabs button.active{background:var(--green);color:white}
+button,.btn{font:inherit;cursor:pointer}.primary{background:var(--green);color:white;border:0;border-radius:10px;padding:11px 15px;font-weight:700}.secondary{background:white;border:1px solid var(--line);border-radius:10px;padding:10px 13px;color:var(--green);font-weight:650}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.compare{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.person{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fbfdfc}.person strong{display:block;font-size:20px;margin-top:5px}.person.husband strong{color:#3975B8}.person.wife strong{color:#B45B91}.filters{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}.filters button{border:1px solid var(--line);background:white;border-radius:20px;padding:8px 13px;color:var(--muted);font-weight:650}.filters button.active{background:var(--green);border-color:var(--green);color:white}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;min-width:0}.card small{color:var(--muted);font-size:12px}.amount{font-size:clamp(20px,3vw,27px);font-weight:800;margin-top:8px;letter-spacing:-.5px}.green{color:#24734f}.red{color:var(--red)}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;margin-bottom:15px}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.panel h2{font-size:16px;margin:0}.muted{color:var(--muted);font-size:12px}
+.periodrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.periodrow input{border:1px solid var(--line);border-radius:9px;padding:9px;color:var(--ink);font:inherit}
+.layout{display:grid;grid-template-columns:1.35fr .85fr;gap:15px}.barrow{display:grid;grid-template-columns:105px 1fr 85px;align-items:center;gap:10px;margin:13px 0;font-size:13px}.track{height:9px;background:#edf2ef;border-radius:20px;overflow:hidden}.fill{height:100%;background:#4e8c72;border-radius:20px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--muted);font-weight:600;padding:10px 8px;border-bottom:1px solid var(--line)}td{padding:12px 8px;border-bottom:1px solid #eef2ef}td:last-child,th:last-child{text-align:right}.tag{display:inline-block;background:var(--mint);color:var(--green2);padding:4px 8px;border-radius:20px;font-size:11px}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:white;font:inherit;color:var(--ink)}.field.full{grid-column:1/-1}.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.delete{background:none;border:0;color:var(--red);font-size:12px}.budgetline{height:10px;background:#edf2ef;border-radius:20px;overflow:hidden;margin:10px 0}.budgetline span{display:block;height:100%;background:#4e8c72}.notice{background:#fff6e8;color:#875815;border-radius:10px;padding:10px 12px;font-size:12px;margin-top:10px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:8px}
+@media(max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}main{margin-top:15px}.barrow{grid-template-columns:90px 1fr 75px}.top{align-items:flex-start}.brand{font-size:18px}}
+@media(max-width:420px){.tabs{width:100%;justify-content:space-between}.tabs button{flex:1;padding:9px 7px;font-size:12px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.toolbar{align-items:stretch}.toolbar>.primary{width:100%}table{font-size:12px}th,td{padding:10px 5px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">MYEXPENSE</div><div class="sub">Rekod perbelanjaan peribadi & keluarga</div></div><div style="text-align:right"><div style="font-size:12px;opacity:.85">Dashboard kewangan</div>
+<div style="font-size:11px;margin-top:5px"><span id="cloudStatus">Menunggu log masuk</span> · <button id="logoutBtn" style="background:none;border:0;color:white;text-decoration:underline;padding:0;font-size:11px">Log keluar</button></div></div></div></header>
+
+<section id="authGate" style="position:fixed;inset:0;z-index:9999;background:#f4f7f5;display:flex;align-items:center;justify-content:center;padding:20px">
+ <div style="width:min(420px,100%);background:white;border:1px solid #e3eae6;border-radius:18px;padding:24px;box-shadow:0 12px 40px #173b3518">
+  <div style="font-weight:850;font-size:22px;color:#173b35">MYEXPENSE</div>
+  <p style="color:#718078;font-size:13px;margin-top:6px">Log masuk untuk menyegerakkan rekod kewangan keluarga.</p>
+  <div id="authError" style="display:none;background:#fff0f0;color:#a33;padding:10px;border-radius:8px;font-size:12px;margin:12px 0"></div>
+  <label style="display:block;font-size:12px;color:#718078;margin:12px 0 5px">Emel</label>
+  <input id="authEmail" type="email" autocomplete="username" placeholder="nama@email.com" style="width:100%;padding:12px;border:1px solid #e3eae6;border-radius:9px;font:inherit">
+  <label style="display:block;font-size:12px;color:#718078;margin:12px 0 5px">Kata laluan</label>
+  <input id="authPassword" type="password" autocomplete="current-password" placeholder="Kata laluan" style="width:100%;padding:12px;border:1px solid #e3eae6;border-radius:9px;font:inherit">
+  <button id="loginBtn" class="primary" style="width:100%;margin-top:16px">Log masuk</button>
+  <button id="registerBtn" class="secondary" style="width:100%;margin-top:8px">Daftar akaun keluarga</button>
+  <p style="font-size:11px;color:#718078;line-height:1.5;margin-top:14px">Gunakan akaun keluarga yang sama pada telefon dan komputer supaya kedua-duanya melihat rekod yang sama.</p>
+ </div>
+</section>
+\n<main>
+<div class="toolbar">
+  <div class="tabs" role="tablist"><button class="active" data-period="day">Harian</button><button data-period="week">Mingguan</button><button data-period="month">Bulanan</button></div>
+  <button class="primary" id="addBtn">＋ Tambah perbelanjaan</button>
+</div>
+<div class="periodrow" style="margin-bottom:14px;align-items:center">
+  <input type="date" id="focusDate" aria-label="Tarikh rujukan">
+  <span class="muted" id="periodLabel"></span>
+  <button class="secondary" id="todayBtn">Hari ini</button>
+</div>
+<div id="monthRangePanel" class="panel" style="display:none;margin-top:0;margin-bottom:14px;padding:13px">
+  <div style="font-weight:700;font-size:13px;margin-bottom:9px">Julat tarikh bulanan</div>
+  <div class="periodrow">
+    <label class="muted" for="rangeStart">Dari</label><input type="date" id="rangeStart">
+    <label class="muted" for="rangeEnd">Hingga</label><input type="date" id="rangeEnd">
+    <button class="secondary" id="resetMonthRange">Ikut bulan penuh</button>
+    <button class="secondary" id="clearMonthBtn" style="color:#b94b4b;border-color:#efcaca">Kosongkan rekod julat ini</button>
+  </div>
+  <div class="muted" style="margin-top:8px">Anda boleh pilih 1 hingga 31 Disember atau julat tarikh lain. Kosongkan hanya memadam transaksi dalam julat yang dipilih.</div>
+</div>
+<div class="filters" aria-label="Tapis pembayar"><button class="active" data-payer="all">Semua</button><button data-payer="Suami">Suami</button><button data-payer="Isteri">Isteri</button></div>
+<section class="cards">
+ <div class="card"><small>Jumlah pendapatan</small><div class="amount green" id="incomeTotal">RM0.00</div></div>
+ <div class="card"><small>Jumlah perbelanjaan</small><div class="amount red" id="expenseTotal">RM0.00</div></div>
+ <div class="card"><small>Baki bersih</small><div class="amount" id="balanceTotal">RM0.00</div></div>
+ <div class="card"><small>Simpanan direkodkan</small><div class="amount green" id="savingTotal">RM0.00</div></div>
+</section>
+<section class="panel"><div class="panelhead"><h2>Perbandingan perbelanjaan pasangan</h2><span class="muted">Mengikut tempoh dipilih</span></div><div class="compare"><div class="person husband">Suami<strong id="husbandTotal">RM0.00</strong><span class="muted">Jumlah dibayar</span></div><div class="person wife">Isteri<strong id="wifeTotal">RM0.00</strong><span class="muted">Jumlah dibayar</span></div></div></section>
+<div class="layout">
+ <section class="panel"><div class="panelhead"><h2>Perbelanjaan mengikut kategori</h2><span class="muted" id="chartCaption"></span></div><div id="categoryChart"><div class="empty">Belum ada rekod.</div></div></section>
+ <section class="panel"><div class="panelhead"><h2>Bajet bulanan</h2><button class="secondary" id="budgetBtn">Tetapkan</button></div><div class="muted">Had bajet untuk bulan dipilih</div><div class="amount" id="budgetAmount">Belum ditetapkan</div><div class="budgetline"><span id="budgetFill" style="width:0%"></span></div><div class="muted" id="budgetText">Tetapkan bajet untuk mula memantau.</div><div id="budgetNotice"></div></section>
+</div>
+<section class="panel"><div class="panelhead"><h2>Rekod transaksi</h2><div style="display:flex;gap:8px"><button class="secondary" id="exportExcelBtn">Eksport Excel</button><button class="secondary" id="exportBtn">Eksport CSV</button></div></div><div style="overflow-x:auto"><table><thead><tr><th>Tarikh</th><th>Butiran</th><th>Kategori</th><th>Pembayar</th><th>Sumber wang</th><th>Jenis</th><th>Jumlah</th><th></th></tr></thead><tbody id="transactions"><tr><td colspan="8" class="empty">Belum ada transaksi.</td></tr></tbody></table></div></section>
+<section class="panel" id="entryPanel" hidden><div class="panelhead"><h2 id="formTitle">Tambah transaksi</h2><button class="secondary" id="closeForm">Tutup</button></div>
+<form id="entryForm"><input type="hidden" id="editId"><div class="formgrid">
+ <div class="field"><label for="date">Tarikh</label><input id="date" type="date" required></div>
+ <div class="field"><label for="kind">Jenis transaksi</label><select id="kind"><option value="expense">Perbelanjaan</option><option value="income">Pendapatan</option><option value="saving">Simpanan</option></select></div>
+ <div class="field"><label for="category">Kategori</label><select id="category"></select></div>
+ <div class="field"><label for="amount">Jumlah (RM)</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+ <div class="field"><label for="payer">Dibayar oleh</label><select id="payer"><option>Suami</option><option>Isteri</option></select></div>
+ <div class="field"><label for="source">Sumber wang</label><select id="source"><option>Gaji suami</option><option>Gaji isteri</option><option>Pendapatan perniagaan</option><option>Duit bersama</option><option>Simpanan</option><option>Lain-lain</option></select></div>
+ <div class="field full"><label for="note">Catatan / penerangan</label><input id="note" maxlength="90" placeholder="Contoh: Barang dapur, makan tengah hari"></div>
+ </div><div class="actions"><button type="button" class="secondary" id="cancelForm">Batal</button><button class="primary" type="submit">Simpan rekod</button></div></form></section>
+<footer>Rekod boleh diasingkan mengikut Suami dan Isteri. Data disimpan dalam pelayar/peranti ini sahaja; eksport Excel atau CSV untuk sandaran.</footer>
+</main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { firebaseConfig } from "./firebase-config.js";
+
+const KEY='myexpense_records_v1', BKEY='myexpense_budget_v1';
+const cats={expense:['Makanan','Barang dapur','Bil & utiliti','Petrol / Tol','Kenderaan','Anak-anak','Pendidikan','Kesihatan','Komitmen / Hutang','Rumah','Pakaian','Hiburan','Sedekah / Sumbangan','Lain-lain'],income:['Gaji','Pendapatan pasangan','Elaun','Bonus','Pendapatan sampingan','Lain-lain'],saving:['Simpanan sendiri','Simpanan anak','Tabung kecemasan','Pelaburan','Lain-lain']};
+let records=[], period='day', payerFilter='all', currentUser=null, unsubscribeRecords=null;
+const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
+const $=id=>document.getElementById(id), money=n=>'RM'+Number(n||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
+const recordsRef=()=>collection(db,'users',currentUser.uid,'transactions');
+async function save(item){ if(!currentUser) return; await setDoc(doc(db,'users',currentUser.uid,'transactions',String(item.id)),item); }
+async function removeCloud(id){ if(currentUser) await deleteDoc(doc(db,'users',currentUser.uid,'transactions',String(id))); }
+
+const iso=d=>{let x=new Date(d);return new Date(x.getTime()-x.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const today=iso(new Date());$('focusDate').value=today;
+
+function dateRange(date,p){let d=new Date(date+'T12:00:00'),start=new Date(d),end=new Date(d);if(p==='week'){let day=(d.getDay()+6)%7;start.setDate(d.getDate()-day);end.setDate(start.getDate()+6)}else if(p==='month'){start=new Date(d.getFullYear(),d.getMonth(),1);end=new Date(d.getFullYear(),d.getMonth()+1,0)}return [iso(start),iso(end)]}
+function selected(){
+ if(period==='month' && $('rangeStart').value && $('rangeEnd').value){
+   return [$('rangeStart').value,$('rangeEnd').value];
+ }
+ return dateRange($('focusDate').value,period);
+}
+function setMonthRangeFromFocus(){
+ const [a,b]=dateRange($('focusDate').value,'month');
+ $('rangeStart').value=a;$('rangeEnd').value=b;
+}
+function syncPeriodControls(){
+ const isMonth=period==='month';
+ $('monthRangePanel').style.display=isMonth?'block':'none';
+ if(isMonth && (!$('rangeStart').value || !$('rangeEnd').value)) setMonthRangeFromFocus();
+}
+function inRange(r,range){return range[0]<=range[1] && r.date>=range[0]&&r.date<=range[1]}
+function render(){let range=selected(),allRows=records.filter(r=>inRange(r,range)),rows=allRows.filter(r=>payerFilter==='all'||(r.payer||'Suami')===payerFilter).sort((a,b)=>b.date.localeCompare(a.date));
+ let paidBy=(name)=>allRows.filter(r=>r.kind==='expense'&&(r.payer||'Suami')===name).reduce((s,r)=>s+Number(r.amount),0);$('husbandTotal').textContent=money(paidBy('Suami'));$('wifeTotal').textContent=money(paidBy('Isteri')); 
+ let sum=k=>rows.filter(r=>r.kind===k).reduce((s,r)=>s+Number(r.amount),0),inc=sum('income'),exp=sum('expense'),sav=sum('saving');
+ $('incomeTotal').textContent=money(inc);$('expenseTotal').textContent=money(exp);$('balanceTotal').textContent=money(inc-exp-sav);$('savingTotal').textContent=money(sav);
+ $('periodLabel').textContent=range[0]===range[1]?range[0]:range[0]+' hingga '+range[1];$('chartCaption').textContent=money(exp);
+ let grouped={};rows.filter(r=>r.kind==='expense').forEach(r=>grouped[r.category]=(grouped[r.category]||0)+Number(r.amount));let entries=Object.entries(grouped).sort((a,b)=>b[1]-a[1]);let max=entries[0]?.[1]||1;
+ $('categoryChart').innerHTML=entries.length?entries.map(([k,v])=>`<div class="barrow"><span>${esc(k)}</span><div class="track"><div class="fill" style="width:${v/max*100}%"></div></div><strong style="text-align:right">${money(v)}</strong></div>`).join(''):'<div class="empty">Tiada perbelanjaan dalam tempoh ini.</div>';
+ $('transactions').innerHTML=rows.length?rows.map(r=>`<tr><td>${r.date}</td><td>${esc(r.note||'—')}</td><td><span class="tag">${esc(r.category)}</span></td><td>${esc(r.payer||'Suami')}</td><td>${esc(r.source||'—')}</td><td>${r.kind==='expense'?'Keluar':r.kind==='income'?'Masuk':'Simpanan'}</td><td style="font-weight:700">${money(r.amount)}</td><td><button class="delete" onclick="editRecord('${r.id}')">Edit</button> <button class="delete" onclick="deleteRecord('${r.id}')">Padam</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Belum ada transaksi untuk tempoh ini.</td></tr>';
+ renderBudget();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderBudget(){let b=Number(localStorage.getItem(BKEY+'_'+(currentUser?.uid||'local'))||0),[a,z]=dateRange($('focusDate').value,'month'),spent=records.filter(r=>r.kind==='expense'&&r.date>=a&&r.date<=z).reduce((s,r)=>s+Number(r.amount),0),pct=b?Math.min(100,spent/b*100):0;$('budgetAmount').textContent=b?money(b):'Belum ditetapkan';$('budgetFill').style.width=pct+'%';$('budgetText').textContent=b?money(spent)+' daripada '+money(b)+' ('+Math.round(spent/b*100)+'%)':'Tetapkan bajet untuk mula memantau.';$('budgetNotice').innerHTML=b&&spent>b?'<div class="notice">Perhatian: perbelanjaan telah melebihi bajet bulanan.</div>':b&&pct>=80?'<div class="notice">Anda telah menggunakan sekurang-kurangnya 80% bajet.</div>':''}
+function populateCats(kind,selected){$('category').innerHTML=cats[kind].map(c=>`<option ${c===selected?'selected':''}>${c}</option>`).join('')}
+function openForm(r){$('entryPanel').hidden=false;$('formTitle').textContent=r?'Kemaskini transaksi':'Tambah transaksi';$('editId').value=r?.id||'';$('date').value=r?.date||$('focusDate').value;$('kind').value=r?.kind||'expense';populateCats($('kind').value,r?.category);$('amount').value=r?.amount||'';$('payer').value=r?.payer||'Suami';$('source').value=r?.source||'Gaji suami';$('note').value=r?.note||'';$('entryPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+function closeForm(){$('entryPanel').hidden=true;$('entryForm').reset();$('editId').value=''}
+$('kind').addEventListener('change',()=>populateCats($('kind').value));
+$('addBtn').onclick=()=>openForm();$('closeForm').onclick=closeForm;$('cancelForm').onclick=closeForm;
+$('entryForm').onsubmit=async e=>{e.preventDefault();let id=$('editId').value||String(Date.now());let item={id,date:$('date').value,kind:$('kind').value,category:$('category').value,amount:Number($('amount').value),payer:$('payer').value,source:$('source').value,note:$('note').value.trim()};let i=records.findIndex(x=>x.id===id);if(i>=0)records[i]=item;else records.push(item);await save(item);$('focusDate').value=item.date;closeForm();render()};
+window.editRecord=id=>openForm(records.find(r=>r.id===id));
+window.deleteRecord=async id=>{if(confirm('Padam rekod ini?')){records=records.filter(r=>r.id!==id);await removeCloud(id);render()}};
+document.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>{
+ period=b.dataset.period;
+ document.querySelectorAll('[data-period]').forEach(x=>x.classList.toggle('active',x===b));
+ if(period==='month') setMonthRangeFromFocus();
+ syncPeriodControls();render();
+});
+document.querySelectorAll('[data-payer]').forEach(b=>b.onclick=()=>{payerFilter=b.dataset.payer;document.querySelectorAll('[data-payer]').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('focusDate').onchange=()=>{if(period==='month')setMonthRangeFromFocus();render()};
+$('todayBtn').onclick=()=>{$('focusDate').value=today;if(period==='month')setMonthRangeFromFocus();render()};
+$('rangeStart').onchange=render;$('rangeEnd').onchange=render;
+$('resetMonthRange').onclick=()=>{setMonthRangeFromFocus();render()};
+$('clearMonthBtn').onclick=async()=>{
+ const range=selected();
+ if(range[0]>range[1]){alert('Tarikh mula tidak boleh melebihi tarikh akhir.');return;}
+ const targets=records.filter(r=>inRange(r,range));
+ if(!targets.length){alert('Tiada rekod dalam julat tarikh yang dipilih.');return;}
+ const label=range[0]+' hingga '+range[1];
+ const ok=confirm('Anda pasti mahu memadam '+targets.length+' rekod dalam julat '+label+'? Rekod di luar julat ini tidak akan dipadam.');
+ if(!ok)return;
+ const ok2=confirm('Pengesahan akhir: padam rekod terpilih daripada akaun keluarga Firebase? Tindakan ini tidak boleh dipulihkan kecuali melalui backup.');
+ if(!ok2)return;
+ try{
+   await Promise.all(targets.map(r=>removeCloud(r.id)));
+   records=records.filter(r=>!inRange(r,range));
+   render();
+   alert(targets.length+' rekod dalam julat '+label+' telah dipadam.');
+ }catch(err){
+   console.error(err);
+   alert('Tidak berjaya memadam semua rekod. Semak sambungan Firebase dan cuba lagi.');
+ }
+};
+$('budgetBtn').onclick=()=>{let old=localStorage.getItem(BKEY+'_'+(currentUser?.uid||'local'))||'';let v=prompt('Masukkan had bajet bulanan (RM):',old);if(v!==null){let n=Number(v);if(n>=0){localStorage.setItem(BKEY+'_'+(currentUser?.uid||'local'),n);renderBudget()}}};
+$('exportBtn').onclick=()=>{let header=['Tarikh','Jenis','Kategori','Pembayar','Sumber wang','Jumlah RM','Catatan'];let lines=[header,...records.map(r=>[r.date,r.kind,r.category,r.payer||'Suami',r.source||'',r.amount,r.note])].map(row=>row.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let blob=new Blob(['\ufeff'+lines],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='myexpense-rekod.csv';a.click();URL.revokeObjectURL(url)};
+function xmlCell(value,type='String'){let safe=String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');return `<Cell><Data ss:Type="${type}">${safe}</Data></Cell>`}
+function xmlRow(values){return `<Row>${values.map(v=>xmlCell(v.value,v.type)).join('')}</Row>`}
+$('exportExcelBtn').onclick=()=>{const ns='urn:schemas-microsoft-com:office:spreadsheet';const header=['Tarikh','Jenis','Kategori','Pembayar','Sumber wang','Jumlah (RM)','Catatan'];const transactionRows=[xmlRow(header.map(v=>({value:v}))),...records.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(r=>xmlRow([{value:r.date},{value:r.kind==='expense'?'Perbelanjaan':r.kind==='income'?'Pendapatan':'Simpanan'},{value:r.category},{value:r.payer||'Suami'},{value:r.source||''},{value:Number(r.amount),type:'Number'},{value:r.note||''}]))].join('');const payers=['Suami','Isteri'];const summaryRows=[xmlRow(['Pembayar','Jumlah perbelanjaan (RM)','Jumlah pendapatan (RM)','Jumlah simpanan (RM)'].map(v=>({value:v}))),...payers.map(name=>{let total=k=>records.filter(r=>(r.payer||'Suami')===name&&r.kind===k).reduce((s,r)=>s+Number(r.amount),0);return xmlRow([{value:name},{value:total('expense'),type:'Number'},{value:total('income'),type:'Number'},{value:total('saving'),type:'Number'}])}),xmlRow([{value:'JUMLAH KESELURUHAN'},{value:records.filter(r=>r.kind==='expense').reduce((s,r)=>s+Number(r.amount),0),type:'Number'},{value:records.filter(r=>r.kind==='income').reduce((s,r)=>s+Number(r.amount),0),type:'Number'},{value:records.filter(r=>r.kind==='saving').reduce((s,r)=>s+Number(r.amount),0),type:'Number'}])].join('');const workbook=`<?xml version="1.0"?><Workbook xmlns="${ns}" xmlns:ss="${ns}"><Worksheet ss:Name="Rekod Transaksi"><Table>${transactionRows}</Table></Worksheet><Worksheet ss:Name="Ringkasan"><Table>${summaryRows}</Table></Worksheet></Workbook>`;const blob=new Blob([workbook],{type:'application/vnd.ms-excel;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='myexpense-backup.xls';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+render();
+
+// Firebase Authentication dan penyegerakan awan
+function showAuthError(message){$('authError').textContent=message;$('authError').style.display='block'}
+$('loginBtn').onclick=async()=>{try{$('authError').style.display='none';await signInWithEmailAndPassword(auth,$('authEmail').value.trim(),$('authPassword').value)}catch(e){showAuthError('Tidak dapat log masuk. Semak emel dan kata laluan. ('+e.code+')')}};
+$('registerBtn').onclick=async()=>{try{$('authError').style.display='none';await createUserWithEmailAndPassword(auth,$('authEmail').value.trim(),$('authPassword').value)}catch(e){showAuthError('Pendaftaran gagal. Pastikan emel sah dan kata laluan sekurang-kurangnya 6 aksara. ('+e.code+')')}};
+$('logoutBtn').onclick=()=>signOut(auth);
+onAuthStateChanged(auth,user=>{
+ currentUser=user;
+ if(unsubscribeRecords){unsubscribeRecords();unsubscribeRecords=null;}
+ if(user){
+   $('authGate').style.display='none';$('cloudStatus').textContent='Disegerakkan ke awan';syncPeriodControls();
+   unsubscribeRecords=onSnapshot(recordsRef(),snapshot=>{records=snapshot.docs.map(d=>d.data());render();},err=>{$('cloudStatus').textContent='Ralat penyegerakan';console.error(err);});
+ }else{
+   $('authGate').style.display='flex';$('cloudStatus').textContent='Belum log masuk';records=[];render();
+ }
+});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error))}
+
+</script>
+</body></html>

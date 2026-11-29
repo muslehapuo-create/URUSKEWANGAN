@@ -1,0 +1,55 @@
+MYEXPENSE TRACKER — PAKEJ FIREBASE PWA
+
+Pakej ini menyediakan PWA (boleh dipasang pada skrin utama), Firebase Authentication dan Cloud Firestore untuk menyegerakkan rekod pada peranti berbeza.
+
+PERSIAPAN FIREBASE (Spark percuma):
+1. Buka https://console.firebase.google.com/ dan cipta projek Firebase.
+2. Authentication > Get started > Sign-in method > aktifkan Email/Password.
+3. Firestore Database > Create database > Production mode.
+4. Project settings > General > Your apps > Add app > Web. Salin konfigurasi.
+5. Isikan nilai konfigurasi dalam firebase-config.js. Jangan masukkan private/service-account key.
+6. Firestore > Rules: salin kandungan firestore.rules dan tekan Publish.
+
+PENERBITAN:
+Fail dalam pakej ini perlu dimuat naik ke Firebase Hosting. Cara CLI:
+- Pasang Node.js, kemudian buka terminal dalam folder projek.
+- npm install -g firebase-tools
+- firebase login
+- firebase init hosting (pilih folder semasa sebagai public/root, single-page app: No)
+- firebase deploy
+
+Selepas diterbitkan, buka URL Hosting di telefon/komputer. Daftar akaun keluarga sekali dan gunakan akaun yang sama pada kedua-dua peranti. Transaksi Suami/Isteri dibezakan melalui medan pembayar.
+
+PENTING:
+- Ini pakej sedia konfigurasi, belum diterbitkan ke URL awam kerana projek Firebase dan konfigurasi pemilik belum disediakan.
+- Pakej awal menggunakan satu akaun keluarga yang sama untuk kedua-dua peranti.
+- Eksport Excel/CSV masih tersedia untuk backup.
+- Firebase Spark mempunyai kuota percuma; semak had semasa Firebase.
+
+
+KONFIGURASI PROJEK SUDAH DIISI:
+- Firebase project ID: myexpense-17855
+- Web app auth domain: myexpense-17855.firebaseapp.com
+
+LANGKAH PENERBITAN FIREBASE HOSTING:
+1. Muat turun dan ekstrak ZIP ini ke satu folder komputer, contohnya MyExpense.
+2. Pasang Node.js jika belum ada.
+3. Buka Command Prompt / Terminal dalam folder MyExpense.
+4. Jalankan: npm install -g firebase-tools
+5. Jalankan: firebase login (log masuk menggunakan Google Account yang mempunyai projek MyExpense).
+6. Jalankan: firebase deploy --only hosting
+7. Selepas selesai, Firebase akan memaparkan URL Hosting (contohnya https://myexpense-17855.web.app). Gunakan URL sebenar yang dipaparkan.
+8. Buka URL itu pada telefon dan komputer. Daftar akaun keluarga sekali, kemudian gunakan akaun yang sama pada kedua-dua peranti.
+
+SEMAKAN SEBELUM DEPLOY:
+- Pastikan Authentication > Sign-in method > Email/Password telah Enable.
+- Pastikan Firestore Database telah dicipta.
+- Pastikan Rules Firestore yang diberi telah Publish.
+- Semak firebase-config.js jika konfigurasi Web App diubah di Firebase Console.
+
+
+KEMASKINI VERSI 1.3:
+- Dalam paparan Bulanan, pilih julat tarikh Dari/Hingga secara manual.
+- Butang "Ikut bulan penuh" menetapkan tarikh 1 hingga hari terakhir bulan yang dipilih.
+- Butang "Kosongkan rekod julat ini" memadam hanya transaksi dalam julat yang dipilih, selepas dua pengesahan.
+- Sebelum mengosongkan rekod, eksport Excel/CSV sebagai backup. Pemadaman dalam Firestore tidak boleh dipulihkan secara automatik.

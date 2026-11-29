@@ -1,0 +1,6 @@
+{
+  "name": "MyExpense Tracker",
+  "description": "Sistem pengurusan kewangan peribadi dan keluarga dengan penyegerakan Cloud Firestore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
