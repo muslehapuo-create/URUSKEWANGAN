@@ -532,7 +532,7 @@ export const ChartsSection: React.FC<ChartsSectionProps> = ({
                 </div>
 
                 <div className="flex-1 min-w-0 space-y-1.5">
-                  {activeDonutSource.slice(0, 4).map((item) => (
+                  {activeDonutSource.map((item) => (
                     <div
                       key={item.id}
                       className="flex items-center justify-between gap-2 text-xs"
